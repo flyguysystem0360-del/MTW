@@ -2,17 +2,12 @@ import React, { useState } from 'react';
 import {
   X,
   HeartHandshake,
-  QrCode,
   Copy,
   Check,
   ArrowUpRight,
   Share2,
-  Calendar,
-  CalendarPlus,
-  ExternalLink,
   MessageCircle,
 } from 'lucide-react';
-import { downloadCalendarInvite, getGoogleCalendarUrl } from '../utils/calendar';
 
 interface DonateModalProps {
   isOpen: boolean;
@@ -229,3 +224,4 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
     </div>
   );
 };
+

@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenDonateModal }) => {
                 <span>DJ Jah Macka on the Sound System</span>
               </li>
               <li className="text-zinc-400">
-                Admission: £10 at the door · Authentic Jamaican food &amp; open bars
+                Admission: £10 at the door (online ticketing paused) · Authentic Jamaican food &amp; open bars
               </li>
             </ul>
           </div>

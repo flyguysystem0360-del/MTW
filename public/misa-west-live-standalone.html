@@ -154,13 +154,13 @@
         </nav>
 
         <!-- Header Actions -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
           <button onclick="playDubHorn()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs font-semibold text-zinc-300 hover:text-[#FED100] hover:border-[#FED100]/60 transition-all">
             <span>SOUND SYSTEM FX</span>
           </button>
 
-          <a href="https://gofund.me/297ce37b2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FED100] hover:bg-yellow-400 text-black text-xs font-extrabold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(254,209,0,0.4)] hover:scale-105">
-            <span>SUPPORT CAMPAIGN ↗</span>
+          <a href="https://gofund.me/297ce37b2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FED100] hover:bg-yellow-400 text-black text-xs font-extrabold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(254,209,0,0.4)] hover:scale-105">
+            <span>DONATE ↗</span>
           </a>
         </div>
       </div>
@@ -280,12 +280,11 @@
             <!-- Buttons -->
             <div class="flex flex-wrap items-center gap-3.5 pt-2">
               <a href="https://gofund.me/297ce37b2" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FED100] via-[#ffd726] to-[#009B3A] text-black font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_0_30px_rgba(254,209,0,0.5)] hover:scale-105 transition-all">
-                <span>SUPPORT THE CAMPAIGN</span>
-                <span>↗</span>
+                 class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FED100] via-[#ffd726] to-[#009B3A] text-black font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_0_30px_rgba(254,209,0,0.5)] hover:scale-105 transition-all">
+                <span>SUPPORT THE CAMPAIGN ↗</span>
               </a>
 
-              <a href="#music" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#012169] hover:bg-[#022c8a] text-white border border-blue-400/30 text-sm font-semibold transition-all">
+              <a href="#music" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white border border-white/10 text-sm font-semibold transition-all">
                 <span>EXPLORE MUSIC VIDEOS</span>
               </a>
 
@@ -508,13 +507,14 @@
           <!-- Card 4 -->
           <div class="rounded-2xl bg-zinc-900/90 border border-white/10 p-6 flex flex-col justify-between shadow-xl">
             <div class="space-y-4">
-              <span class="text-xs font-bold text-white bg-[#009B3A] px-2.5 py-0.5 rounded-full font-mono">£10 DOOR</span>
+              <span class="text-xs font-bold text-white bg-[#009B3A] px-2.5 py-0.5 rounded-full font-mono">£10 AT THE DOOR</span>
               <h3 class="text-2xl font-headline uppercase text-white">Entry: £10 at the Door</h3>
-              <div class="text-xs text-zinc-300">Affordable community admission</div>
-              <p class="text-xs text-zinc-400">Tickets available at the door on entry. Cash and card accepted.</p>
+              <div class="text-xs text-[#FED100] font-semibold">Online ticketing is currently paused</div>
+              <p class="text-xs text-zinc-400">Admission is £10 at the door on arrival. Online ticket sales are currently paused—arrive early to guarantee entry and secure prime viewing for Misa West’s live set.</p>
             </div>
-            <div class="pt-4 mt-4 border-t border-white/5 text-[11px] text-zinc-400">
-              Arrive early to secure prime viewing
+            <div class="pt-4 mt-4 border-t border-white/5 text-[11px] text-zinc-400 flex items-center justify-between">
+              <span>Cash &amp; Card at door</span>
+              <span class="text-[#009B3A] font-semibold">18+ / Family Friendly</span>
             </div>
           </div>
 
@@ -558,6 +558,45 @@
           <p class="text-sm text-zinc-400 max-w-xl">
             Experience Misa West’s vocal delivery and live performance recordings ahead of Sunday, December 20, 2026.
           </p>
+        </div>
+
+        <!-- MISA WEST Live Performances (Google Drive Embeds) -->
+        <div class="mb-12 rounded-3xl bg-zinc-950 border border-white/15 p-4 sm:p-6 lg:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-widest text-[#FED100]">ON-STAGE LIVE RECORDINGS</div>
+              <h3 class="text-3xl sm:text-4xl font-headline uppercase text-white">MISA WEST <span class="text-[#009B3A]">LIVE PERFORMANCES</span></h3>
+            </div>
+            <div class="text-xs text-zinc-400">2 Live Performance Videos · Controls Enabled · Autoplay Disabled</div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="rounded-2xl bg-zinc-900/80 border border-white/10 overflow-hidden flex flex-col justify-between">
+              <div class="aspect-video w-full bg-black border-b border-white/10">
+                <iframe class="w-full h-full border-0" src="https://drive.google.com/file/d/1ZbqULrklxZO2uXLzsOHTndkKiOuQTLGh/preview" title="Misa West — Live Performance 1" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-[#009B3A] uppercase">Performance 1</div>
+                  <div class="text-lg font-headline uppercase text-white">Misa West — Live Performance 1</div>
+                </div>
+                <a href="https://drive.google.com/file/d/1ZbqULrklxZO2uXLzsOHTndkKiOuQTLGh/view" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#012169] text-white text-xs font-semibold shrink-0">Open Video ↗</a>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-zinc-900/80 border border-white/10 overflow-hidden flex flex-col justify-between">
+              <div class="aspect-video w-full bg-black border-b border-white/10">
+                <iframe class="w-full h-full border-0" src="https://drive.google.com/file/d/14lifddMu8Oo-dD6vkNSFYmEjj3gUnpqP/preview" title="Misa West — Live Performance 2" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-[#FED100] uppercase">Performance 2</div>
+                  <div class="text-lg font-headline uppercase text-white">Misa West — Live Performance 2</div>
+                </div>
+                <a href="https://drive.google.com/file/d/14lifddMu8Oo-dD6vkNSFYmEjj3gUnpqP/view" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#012169] text-white text-xs font-semibold shrink-0">Open Video ↗</a>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- 3 YouTube Video Cards Grid -->

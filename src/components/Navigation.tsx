@@ -79,13 +79,13 @@ export const Navigation: React.FC<NavigationProps> = ({
           </nav>
 
           {/* Right Header Controls */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          <div className="hidden sm:flex items-center gap-2">
             {/* Stage Lighting FX Toggle */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setLightingDropdownOpen(!lightingDropdownOpen)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white hover:border-[#FED100]/50 transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs font-semibold text-zinc-300 hover:text-white hover:border-[#FED100]/50 transition-colors"
                 title="Stage Lighting Effects"
               >
                 <Sliders className="w-3.5 h-3.5 text-[#FED100]" />
@@ -170,19 +170,19 @@ export const Navigation: React.FC<NavigationProps> = ({
             <button
               type="button"
               onClick={onOpenDonateModal}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FED100] hover:bg-yellow-400 text-black text-xs font-extrabold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(254,209,0,0.3)] hover:scale-105"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FED100] hover:bg-yellow-400 text-black text-xs font-extrabold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(254,209,0,0.3)] hover:scale-105"
             >
               <HeartHandshake className="w-4 h-4" />
-              <span>SUPPORT CAMPAIGN</span>
+              <span>DONATE</span>
             </button>
           </div>
 
-          {/* Mobile Hamburger Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
+          {/* Mobile Buttons (Donate + Hamburger) */}
+          <div className="flex items-center gap-1.5 lg:hidden">
             <button
               type="button"
               onClick={onOpenDonateModal}
-              className="px-3 py-1.5 rounded-lg bg-[#FED100] text-black text-xs font-extrabold uppercase tracking-wider"
+              className="px-2.5 py-1.5 rounded-lg bg-[#FED100] text-black text-xs font-extrabold uppercase tracking-wider"
             >
               DONATE
             </button>
@@ -190,10 +190,10 @@ export const Navigation: React.FC<NavigationProps> = ({
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white"
+              className="p-1.5 rounded-lg bg-zinc-900 border border-white/10 text-zinc-300 hover:text-white"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -215,6 +215,19 @@ export const Navigation: React.FC<NavigationProps> = ({
           </div>
 
           <div className="pt-3 border-t border-white/10 space-y-3">
+            {/* Primary Donate CTA in mobile drawer */}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenDonateModal();
+              }}
+              className="w-full py-2.5 px-3 rounded-xl bg-[#FED100] text-black text-xs font-extrabold uppercase flex items-center justify-center gap-1.5 shadow"
+            >
+              <HeartHandshake className="w-3.5 h-3.5 text-black" />
+              <span>Donate on GoFundMe (£1,600 Goal)</span>
+            </button>
+
             <div className="flex items-center justify-between text-xs text-zinc-400">
               <span>Stage Lighting FX:</span>
               <div className="flex gap-1">

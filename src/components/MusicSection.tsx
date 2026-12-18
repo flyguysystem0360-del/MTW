@@ -70,10 +70,10 @@ export const MusicSection: React.FC = () => {
           </div>
 
           {/* Functional Category Filter Tabs */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-900 border border-white/10 self-start md:self-auto overflow-x-auto">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-900 border border-white/10 self-start md:self-auto max-w-full overflow-x-auto">
             <button
               onClick={() => setFilter('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 filter === 'all'
                   ? 'bg-[#FED100] text-black shadow-md font-bold'
                   : 'text-zinc-400 hover:text-white'
@@ -83,7 +83,7 @@ export const MusicSection: React.FC = () => {
             </button>
             <button
               onClick={() => setFilter('feature')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 filter === 'feature'
                   ? 'bg-[#FED100] text-black shadow-md font-bold'
                   : 'text-zinc-400 hover:text-white'
@@ -93,7 +93,7 @@ export const MusicSection: React.FC = () => {
             </button>
             <button
               onClick={() => setFilter('live')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 filter === 'live'
                   ? 'bg-[#FED100] text-black shadow-md font-bold'
                   : 'text-zinc-400 hover:text-white'
@@ -103,7 +103,7 @@ export const MusicSection: React.FC = () => {
             </button>
             <button
               onClick={() => setFilter('release')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 filter === 'release'
                   ? 'bg-[#FED100] text-black shadow-md font-bold'
                   : 'text-zinc-400 hover:text-white'
@@ -125,7 +125,7 @@ export const MusicSection: React.FC = () => {
                 <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-white/10 shadow-inner group">
                   <iframe
                     key={activeTrack.youtubeId}
-                    src={`https://www.youtube-nocookie.com/embed/${activeTrack.youtubeId}?rel=0&modestbranding=1&autoplay=0`}
+                    src={`https://www.youtube-nocookie.com/embed/${activeTrack.youtubeId}?rel=0&modestbranding=1&autoplay=0&controls=1`}
                     title={activeTrack.title}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen

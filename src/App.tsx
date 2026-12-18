@@ -10,6 +10,7 @@ import { AnnouncementTicker } from './components/AnnouncementTicker';
 import { Hero } from './components/Hero';
 import { FundraisingSection } from './components/FundraisingSection';
 import { EventDetailsSection } from './components/EventDetailsSection';
+import { LivePerformancesSection } from './components/LivePerformancesSection';
 import { MusicSection } from './components/MusicSection';
 import { VenueSection } from './components/VenueSection';
 import { Footer } from './components/Footer';
@@ -77,6 +78,9 @@ export default function App() {
         {/* Real Event Details & Soundsystem Experience */}
         <EventDetailsSection />
 
+        {/* Dedicated MISA WEST Live Performances (Google Drive Embeds) */}
+        <LivePerformancesSection />
+
         {/* Music Videos & Discography Showcase */}
         <MusicSection />
 
@@ -85,7 +89,9 @@ export default function App() {
       </main>
 
       {/* Footer with 6-Color Identity */}
-      <Footer onOpenDonateModal={() => setIsDonateModalOpen(true)} />
+      <Footer
+        onOpenDonateModal={() => setIsDonateModalOpen(true)}
+      />
 
       {/* Interactive Modals */}
       <DonateModal

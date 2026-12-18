@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Calendar,
   MapPin,
@@ -11,9 +11,9 @@ import {
   ShieldCheck,
   Sparkles,
   Camera,
-  Check,
 } from 'lucide-react';
 import { CulturalMotifBadge, HeritageBar } from './HeritageBar';
+import { CountdownTimer } from './CountdownTimer';
 import { downloadCalendarInvite } from '../utils/calendar';
 import { playDubSiren } from '../utils/soundFx';
 
@@ -56,40 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDonateModal, onExploreVideos }
   ];
 
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
-
-  // Live Countdown to Sunday, December 20, 2026, 17:00:00 GMT
-  const targetDate = new Date('2026-12-20T17:00:00Z').getTime();
-
-  const [timeLeft, setTimeLeft] = useState<{
-    days: number;
-    hours: number;
-    minutes: number;
-    seconds: number;
-  }>({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-
   const [soundFeedback, setSoundFeedback] = useState(false);
-
-  useEffect(() => {
-    const updateCountdown = () => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
-
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-          minutes: Math.floor((difference / 1000 / 60) % 60),
-          seconds: Math.floor((difference / 1000) % 60),
-        });
-      } else {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-      }
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 1000);
-    return () => clearInterval(interval);
-  }, [targetDate]);
 
   const handleDubHorn = () => {
     playDubSiren('siren');
@@ -113,9 +80,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDonateModal, onExploreVideos }
       </div>
 
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Cultural Heritage Strip & Event Ribbon */}
+        {/* Top Cultural Heritage Strip, Quick Timer Badge & Sound FX */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
-          <CulturalMotifBadge />
+          <div className="flex flex-wrap items-center gap-3">
+            <CulturalMotifBadge />
+            <CountdownTimer variant="compact" className="hidden sm:inline-flex" />
+          </div>
 
           <button
             onClick={handleDubHorn}
@@ -207,7 +177,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDonateModal, onExploreVideos }
                 href="https://gofund.me/297ce37b2"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FED100] via-[#ffd726] to-[#009B3A] text-black font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_0_30px_rgba(254,209,0,0.5)] hover:shadow-[0_0_40px_rgba(254,209,0,0.8)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="group relative inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#FED100] via-[#ffd726] to-[#009B3A] text-black font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_0_30px_rgba(254,209,0,0.5)] hover:shadow-[0_0_40px_rgba(254,209,0,0.8)] hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
                 <HeartHandshake className="w-5 h-5 text-black" />
                 <span>SUPPORT THE CAMPAIGN</span>
@@ -227,7 +197,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDonateModal, onExploreVideos }
               <button
                 type="button"
                 onClick={onExploreVideos}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#012169] hover:bg-[#022c8a] text-white border border-blue-400/30 hover:border-white text-sm font-semibold transition-all shadow-md"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white border border-white/10 hover:border-white text-sm font-semibold transition-all shadow-md"
               >
                 <Play className="w-4 h-4 text-[#FED100] fill-[#FED100]" />
                 <span>EXPLORE MUSIC VIDEOS</span>
@@ -260,7 +230,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDonateModal, onExploreVideos }
             </div>
           </div>
 
-          {/* Right Column: Verified Real Artist Portrait & Live Countdown (5 Cols) */}
+          {/* Right Column: Verified Real Artist Portrait & Dedicated Countdown Timer (5 Cols) */}
           <div className="lg:col-span-5 relative">
             {/* Ambient Backlight Halo behind Artist */}
             <div className="absolute -inset-4 bg-gradient-to-tr from-[#009B3A]/35 via-[#FED100]/30 to-[#C8102E]/30 rounded-3xl blur-2xl opacity-80" />
@@ -271,7 +241,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDonateModal, onExploreVideos }
               <HeritageBar height="h-2" />
 
               {/* Verified Portrait Container */}
-              <div className="relative aspect-[4/3] sm:aspect-[16/12] overflow-hidden bg-gradient-to-b from-zinc-900 to-black group flex items-center justify-center">
+              <div className="relative aspect-[4/3] sm:aspect-[16/12] overflow-hidden bg-gradient-to-b from-zinc-900 to-black group flex items-center justify-center p-2">
                 {/* Stage Lighting Halo inside card */}
                 <div className="absolute inset-0 bg-radial-at-t from-[#FED100]/20 via-[#009B3A]/10 to-transparent pointer-events-none" />
 
@@ -346,53 +316,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenDonateModal, onExploreVideos }
                 </div>
               </div>
 
-              {/* Live Concert Countdown Widget */}
-              <div className="p-4 sm:p-5 bg-gradient-to-b from-zinc-900/90 to-zinc-950 space-y-3">
-                <div className="flex items-center justify-between text-xs font-semibold text-zinc-400">
-                  <span className="flex items-center gap-1.5 text-zinc-200">
-                    <Clock className="w-3.5 h-3.5 text-[#FED100]" />
-                    <span>COUNTDOWN TO SHOWTIME</span>
-                  </span>
-                  <span className="text-[#009B3A] font-mono font-bold">5:00 PM GMT</span>
-                </div>
-
-                {/* 4-Digit Timer Grid */}
-                <div className="grid grid-cols-4 gap-2 text-center">
-                  <div className="p-2 rounded-xl bg-black/60 border border-white/5">
-                    <div className="text-2xl sm:text-3xl font-headline text-white tracking-wider">
-                      {timeLeft.days}
-                    </div>
-                    <div className="text-[10px] font-semibold text-zinc-400 uppercase">Days</div>
-                  </div>
-
-                  <div className="p-2 rounded-xl bg-black/60 border border-white/5">
-                    <div className="text-2xl sm:text-3xl font-headline text-[#FED100] tracking-wider">
-                      {String(timeLeft.hours).padStart(2, '0')}
-                    </div>
-                    <div className="text-[10px] font-semibold text-zinc-400 uppercase">Hours</div>
-                  </div>
-
-                  <div className="p-2 rounded-xl bg-black/60 border border-white/5">
-                    <div className="text-2xl sm:text-3xl font-headline text-[#009B3A] tracking-wider">
-                      {String(timeLeft.minutes).padStart(2, '0')}
-                    </div>
-                    <div className="text-[10px] font-semibold text-zinc-400 uppercase">Mins</div>
-                  </div>
-
-                  <div className="p-2 rounded-xl bg-black/60 border border-white/5">
-                    <div className="text-2xl sm:text-3xl font-headline text-[#C8102E] tracking-wider">
-                      {String(timeLeft.seconds).padStart(2, '0')}
-                    </div>
-                    <div className="text-[10px] font-semibold text-zinc-400 uppercase">Secs</div>
-                  </div>
-                </div>
-
-                {/* Micro Guarantee bar */}
-                <div className="flex items-center justify-between text-[11px] text-zinc-400 pt-1">
-                  <span>DJ Jah Macka Sound System</span>
-                  <span className="text-[#FED100] font-medium">Sunday Dec 20, 2026</span>
-                </div>
-              </div>
+              {/* Integrated Dedicated Countdown Timer Component */}
+              <CountdownTimer
+                targetDate="2026-12-20T17:00:00Z"
+                variant="hero"
+              />
             </div>
           </div>
         </div>

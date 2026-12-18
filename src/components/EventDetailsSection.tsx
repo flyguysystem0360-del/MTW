@@ -202,7 +202,7 @@ export const EventDetailsSection: React.FC = () => {
                   <Ticket className="w-6 h-6 text-[#FED100]" />
                 </div>
                 <span className="text-xs font-bold text-white bg-[#009B3A] px-2.5 py-0.5 rounded-full font-mono">
-                  £10 DOOR
+                  £10 AT THE DOOR
                 </span>
               </div>
 
@@ -210,18 +210,18 @@ export const EventDetailsSection: React.FC = () => {
                 <h3 className="text-2xl font-headline uppercase text-white tracking-wide">
                   Entry: £10 at the Door
                 </h3>
-                <div className="text-xs text-zinc-300 font-medium mt-1">
-                  Affordable community admission
+                <div className="text-xs text-[#FED100] font-semibold mt-1">
+                  Online ticketing is currently paused
                 </div>
               </div>
 
               <p className="text-xs text-zinc-400 leading-relaxed">
-                Tickets available on the door upon arrival. Arrive early to guarantee entry and secure prime viewing for Misa West’s live set.
+                Admission is £10 at the door on arrival. Online ticket sales are currently paused—arrive early to guarantee entry and secure prime viewing for Misa West’s live set.
               </p>
             </div>
 
             <div className="pt-4 mt-4 border-t border-white/5 text-[11px] text-zinc-400 flex items-center justify-between">
-              <span>Cash &amp; Card accepted at door</span>
+              <span>Cash &amp; Card at door</span>
               <span className="text-[#009B3A] font-semibold">18+ / Family Friendly</span>
             </div>
           </div>
